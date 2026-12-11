@@ -19,3 +19,4 @@ app.use(router);
 app.use(i18n);
 
 app.mount("#app");
+document.documentElement.lang = i18n.global.locale.value;

@@ -1,54 +1,200 @@
 {
   "nav": {
-    "home": "Home",
+    "hero": "Home",
     "about": "About",
     "skills": "Skills",
     "tools": "Tools",
     "experience": "Experience",
     "projects": "Projects",
-    "achievements": "Achievements",
-    "contact": "Contact"
+    "contact": "Contact",
+    "resume": "Resume"
+  },
+  "language": {
+    "label": "Choose language",
+    "switchToEnglish": "Switch to English",
+    "switchToKhmer": "Switch to Khmer"
+  },
+  "ui": {
+    "toggleNavigation": "Toggle navigation menu",
+    "switchToLightMode": "Switch to light mode",
+    "switchToDarkMode": "Switch to dark mode",
+    "scroll": "Scroll",
+    "scrollToAbout": "Scroll to About section",
+    "backToTop": "Back to top",
+    "downloadPdf": "Download PDF",
+    "close": "Close",
+    "cvPreview": "CV preview",
+    "loading": "Loading portfolio",
+    "viewSource": "View {project} source on GitHub",
+    "viewDemo": "View {project} live demo"
   },
   "hero": {
-    "greeting": "Hello, I'm",
-    "role": "Web Developer",
-    "tagline": "Building clean, modern web experiences",
-    "cta": "View My Work",
-    "downloadCV": "Download Resume"
+    "typingPrefix": "I'm a",
+    "viewCv": "View CV",
+    "contactMe": "Contact Me",
+    "viewProjects": "View Projects"
   },
-  "about": {
-    "title": "About Me",
-    "description": "I'm a student at Passerelles Numériques Cambodia, passionate about web development and creating meaningful digital experiences."
+  "sections": {
+    "about": { "eyebrow": "Get to know me", "title": "About", "accent": "Me", "headline": "Building full-stack products, one clean commit at a time." },
+    "interests": { "eyebrow": "Areas I'm most focused on" },
+    "skills": { "eyebrow": "What I work with", "title": "Skills &", "accent": "Expertise", "subtitle": "A practical toolkit built through real projects — from database schema to deployed interface.", "softSkills": "Soft Skills" },
+    "tools": { "eyebrow": "Daily toolkit", "title": "Tools I", "accent": "Use", "subtitle": "The apps and platforms that keep my projects organized, tested, and shipped." },
+    "experience": { "eyebrow": "Where I've built things", "title": "Project", "accent": "Experience", "subtitle": "Real projects, real deadlines — each one sharpened a different part of the stack." },
+    "education": { "eyebrow": "Academic background", "title": "Education", "accent": "Journey" },
+    "projects": { "eyebrow": "Selected work", "title": "Featured", "accent": "Projects", "subtitle": "A few builds that show how I think through a problem, from schema to shipped UI." },
+    "achievements": { "eyebrow": "Milestones", "title": "Achievements" },
+    "hire": { "eyebrow": "Let's work together", "title": "Why", "accent": "Hire Me", "subtitle": "What I bring to a team from day one." },
+    "languages": { "eyebrow": "Communication", "title": "Languages" },
+    "hobbies": { "eyebrow": "Beyond the code", "title": "Hobbies &", "accent": "Interests" },
+    "references": { "eyebrow": "Who can vouch for me", "title": "References" },
+    "contact": { "eyebrow": "Let's talk", "title": "Get In", "accent": "Touch", "subtitle": "Have an internship or junior role open? I'd love to hear from you." }
   },
-  "skills": {
-    "title": "My Skills"
-  },
-  "tools": {
-    "title": "Tools I Use"
-  },
-  "experience": {
-    "title": "Experience Timeline"
-  },
-  "projects": {
-    "title": "My Projects",
-    "viewProject": "View Project",
-    "viewCode": "View Code",
-    "filterAll": "All"
-  },
-  "achievements": {
-    "title": "Achievements"
-  },
-  "contact": {
-    "title": "Get In Touch",
-    "name": "Your Name",
-    "email": "Your Email",
-    "message": "Your Message",
-    "send": "Send Message",
+  "contactForm": {
+    "name": "Your name",
+    "email": "Your email",
+    "subject": "Subject",
+    "message": "Tell me about the role or opportunity...",
     "sending": "Sending...",
-    "success": "Message sent successfully!",
-    "error": "Something went wrong. Please try again."
+    "sent": "Message Sent!",
+    "error": "Something went wrong — try again",
+    "send": "Send Message"
+  },
+  "resume": {
+    "print": "Print / Save as PDF",
+    "contact": "Contact",
+    "education": "Education",
+    "skills": "Skills",
+    "softSkills": "Soft skills",
+    "tools": "Tools",
+    "languages": "Languages",
+    "about": "About Me",
+    "experience": "Experience",
+    "hobbies": "Hobbies & Interests",
+    "references": "References"
   },
   "footer": {
-    "rights": "All rights reserved."
+    "copyright": "Built with Vue 3 & a lot of coffee."
+  },
+  "contactInfo": {
+    "email": "Email",
+    "phone": "Phone",
+    "location": "Location",
+    "LinkedIn": "LinkedIn",
+    "GitHub": "GitHub",
+    "Portfolio": "Portfolio"
+  },
+  "content": {
+    "profile": {
+      "title": "IT & Web Development Intern",
+      "greeting": "Hello, I'm",
+      "tagline": "Junior Web Developer experienced in Laravel, Vue.js, and Node.js, with hands-on experience building full-stack applications using MVC architecture and RESTful APIs.",
+      "bio": "I'm an Information Technology student pursuing an Associate Degree in Web Programming at Passerelles Numériques Cambodia. I enjoy turning ideas into full-stack applications — from designing the database up to the interface users actually touch. My recent work spans Laravel and Node.js APIs, Vue.js and React front ends, and the everyday problem-solving that comes with shipping real projects on tight timelines. I'm looking for an internship where I can keep building, keep learning, and contribute to a team from day one.",
+      "typingRoles": ["Web Developer", "Problem Solver", "Team Coordinator", "Team Supporter"],
+      "stats": ["Projects Completed", "Technologies Learned", "Years Learning", "Internship Goal"]
+    },
+    "skills": {
+      "frontend": { "title": "Frontend" },
+      "backend": { "title": "Backend" },
+      "database": { "title": "Database" },
+      "softSkills": [
+        { "name": "Communication" },
+        { "name": "Adaptability" },
+        { "name": "Teamwork" },
+        { "name": "Leadership" },
+        { "name": "Time & Task Management" },
+        { "name": "Trust & Responsibility" },
+        { "name": "Problem Solving" },
+        { "name": "Innovative Thinking" }
+      ]
+    },
+    "education": {
+      "edu-1": {
+        "degree": "Associate Degree in Web Programming",
+        "period": "In progress",
+        "description": "Focused, project-based training in full-stack web development — covering programming fundamentals, database design, REST APIs, and modern frontend frameworks alongside real-world team projects."
+      },
+      "edu-2": {
+        "degree": "BacII Exam Certificate",
+        "period": "2021 – 2024",
+        "description": "Completed upper secondary education, building the academic foundation that led into pursuing web programming at PNC."
+      }
+    },
+    "experience": {
+      "exp-1": {
+        "title": "E-Commerce System",
+        "role": "Individual Project Lead",
+        "period": "June 19, 2026 – June 30, 2026",
+        "duration": "11 days",
+        "points": ["Developed a full-stack e-commerce system with two roles: admin and users.", "Designed the database structure and implemented ordering functionality.", "Improved usability by creating a responsive interface."]
+      },
+      "exp-2": {
+        "title": "Mr.Fixer Application (VC1)",
+        "role": "Developer & QA Tester",
+        "period": "Feb 15, 2026 – Apr 02, 2026",
+        "duration": "6 weeks",
+        "points": ["Developed the Mr.Fixer application, allowing users to book urgent services.", "Analyzed the database and mapped the business workflow of the users.", "Supported the team with troubleshooting and application maintenance."]
+      },
+      "exp-3": {
+        "title": "Note Taker Application",
+        "role": "Project Manager & Frontend Developer",
+        "period": "Dec 22, 2025 – Jan 04, 2026",
+        "duration": "2 weeks",
+        "points": ["Developed Note Taker, an app that helps users organize their tasks.", "Solved troubleshooting and functionality problems within the team.", "Delivered the Note app to production, including purchasing and configuring a custom domain."]
+      }
+    },
+    "projects": {
+      "proj-1": {
+        "title": "E-Commerce System",
+        "category": "Full-Stack",
+        "description": "A full-stack online store with separate admin and customer roles, a designed database schema, and a complete ordering flow — built solo in 11 days."
+      },
+      "proj-2": {
+        "title": "Mr.Fixer — Service Booking App",
+        "category": "Full-Stack",
+        "description": "A service-booking platform that lets users request urgent home and technical services. Handled backend logic, JWT authentication, and QA testing across a 6-week team sprint."
+      },
+      "proj-3": {
+        "title": "Note Taker",
+        "category": "Frontend",
+        "description": "A lightweight task and note-taking app with local storage persistence, deployed to production on a custom domain. Led the project as PM and frontend developer."
+      }
+    },
+    "projectFilters": { "All": "All", "Full-Stack": "Full-Stack", "Frontend": "Frontend", "Backend": "Backend" },
+    "achievements": [
+      { "title": "3 Full-Stack Projects Shipped", "description": "From database design to a deployed, working interface — end to end." },
+      { "title": "Laravel Applications Built", "description": "MVC architecture, ordering flows, and role-based access control." },
+      { "title": "REST API Development", "description": "Designed and consumed JWT-authenticated APIs for real applications." },
+      { "title": "Database Design", "description": "Modeled relational schemas in MySQL for multi-role systems." },
+      { "title": "Responsive Interfaces", "description": "Built mobile-first, accessible UIs across every project." }
+    ],
+    "hobbies": [
+      { "name": "Exploring Automation", "description": "Exploring automation and productivity solutions." },
+      { "name": "Workflow Improvement", "description": "Process improvement and workflow automation." },
+      { "name": "Data & Dashboards", "description": "Analyzing data and creating insightful dashboards." },
+      { "name": "Helping Others", "description": "Supporting other issues, especially in technical problem solving." },
+      { "name": "Tech Research", "description": "Technology research and continuous self-learning." },
+      { "name": "Trend Adaptation", "description": "Adapting to and joining new trends in technology." }
+    ],
+    "interests": ["Web Development", "UI/UX Design", "Laravel", "Vue.js", "REST API Development", "Database Design"],
+    "languages": [
+      { "name": "Khmer", "level": "Mother Tongue" },
+      { "name": "English", "level": "Intermediate" }
+    ],
+    "whyHireMe": [
+      { "title": "Fast Learner", "description": "Picks up new frameworks and tools quickly, then applies them the same week." },
+      { "title": "Problem Solver", "description": "Comfortable debugging across the stack — from database queries to UI state." },
+      { "title": "Team Player", "description": "Has led and supported projects, always keeping communication clear." },
+      { "title": "Clean Code", "description": "Writes organized, MVC-structured code that's easy for a team to maintain." },
+      { "title": "Responsive Design", "description": "Every interface is built mobile-first and tested across devices." },
+      { "title": "REST API Experience", "description": "Has designed and integrated authenticated APIs in live projects." },
+      { "title": "Database Design", "description": "Plans relational schemas before writing a single line of backend code." },
+      { "title": "Communication", "description": "Keeps stakeholders and teammates aligned throughout a project." },
+      { "title": "Continuous Learning", "description": "Always exploring new tools — from AWS to Power BI to automation." }
+    ],
+    "references": {
+      "ref-1": { "position": "PNC Web Coordinator" },
+      "ref-2": { "position": "PNC PL Trainer" },
+      "ref-3": { "position": "PNC English & PL Coordinator" }
+    }
   }
 }

@@ -35,6 +35,14 @@ Everything visible on the page is sourced from `src/data/*.js`. For example, to 
 
 Replace the placeholder project thumbnails in `public/assets/images/projects/` with real screenshots (same filenames, or update the `image` path in `src/data/projects.js`).
 
+## Languages and translations
+
+Use the **EN / ខ្មែរ** buttons in the navigation bar to switch between English and Khmer. The selected language is saved in browser local storage and restored the next time the site is opened.
+
+Translations live in `src/locales/en.json` and `src/locales/km.json`. The keys under `sections`, `hero`, `contactForm`, and `resume` are interface text; `content` holds the translated portfolio copy. When adding or editing content in `src/data/*.js`, add the matching translation under the same section and record ID in both locale files. Vue I18n falls back to English when a Khmer translation is missing.
+
+For new component text, use Vue I18n keys instead of hard-coding the text (for example, `{{ $t("sections.projects.title") }}` in a template or `t("sections.projects.title")` in script setup). Add the same key to both locale files.
+
 ## Features implemented
 
 - Animated gradient mesh background, floating blobs, glass cards

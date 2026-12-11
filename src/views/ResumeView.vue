@@ -7,6 +7,21 @@ import { languages } from "../data/languages";
 import { experience } from "../data/experience";
 import { hobbies } from "../data/hobbies";
 import { references } from "../data/references";
+import { useLocalizedRecord, useLocalizedItems } from "../composables/useLocalizedContent";
+
+const localizedProfile = useLocalizedRecord(profile, "content.profile", ["title", "bio"]);
+const localizedEducation = useLocalizedItems(education, "content.education", ["degree"]);
+const localizedSkillCategories = useLocalizedItems(skillCategories, "content.skills", ["title"]);
+const localizedSoftSkills = useLocalizedItems(softSkills, "content.skills.softSkills", ["name"]);
+const localizedLanguages = useLocalizedItems(languages, "content.languages", ["name", "level"]);
+const localizedExperience = useLocalizedItems(experience, "content.experience", [
+  "title",
+  "role",
+  "period",
+  "points",
+]);
+const localizedHobbies = useLocalizedItems(hobbies, "content.hobbies", ["description"]);
+const localizedReferences = useLocalizedItems(references, "content.references", ["position"]);
 
 function printResume() {
   window.print();
@@ -18,7 +33,7 @@ function printResume() {
     <div class="container-xl" style="padding-top:6.5rem;padding-bottom:3rem;">
       <div class="d-flex justify-content-end mb-4 no-print">
         <button class="btn-gradient" type="button" @click="printResume">
-          <i class="fa-solid fa-print"></i> Print / Save as PDF
+          <i class="fa-solid fa-print"></i> {{ $t("resume.print") }}
         </button>
       </div>
 
@@ -28,39 +43,39 @@ function printResume() {
           <aside class="col-md-4 resume-sidebar">
             <img :src="profile.photo" :alt="profile.fullName" class="resume-photo" />
             <h2 class="resume-name">{{ profile.fullName }}</h2>
-            <p class="resume-title">{{ profile.title }}</p>
+            <p class="resume-title">{{ localizedProfile.title }}</p>
 
-            <h4 class="resume-side-heading">Contact</h4>
+              <h4 class="resume-side-heading">{{ $t("resume.contact") }}</h4>
             <p class="resume-side-line"><i class="fa-solid fa-phone"></i> {{ profile.phone }}</p>
             <p class="resume-side-line"><i class="fa-solid fa-envelope"></i> {{ profile.email }}</p>
             <p class="resume-side-line"><i class="fa-solid fa-location-dot"></i> {{ profile.location }}</p>
             <p class="resume-side-line"><i class="fa-brands fa-linkedin"></i> {{ profile.linkedin.replace('https://www.','') }}</p>
 
-            <h4 class="resume-side-heading">Education</h4>
-            <p v-for="e in education" :key="e.degree" class="resume-side-line">
+            <h4 class="resume-side-heading">{{ $t("resume.education") }}</h4>
+            <p v-for="e in localizedEducation" :key="e.id" class="resume-side-line">
               {{ e.degree }}<br /><span style="opacity:.8">{{ e.school }}</span>
             </p>
 
-            <h4 class="resume-side-heading">Skills</h4>
-            <p v-for="cat in skillCategories" :key="cat.id" class="resume-side-line">
+            <h4 class="resume-side-heading">{{ $t("resume.skills") }}</h4>
+            <p v-for="cat in localizedSkillCategories" :key="cat.id" class="resume-side-line">
               <strong>{{ cat.title }}:</strong> {{ cat.skills.map(s => s.name).join(', ') }}
             </p>
-            <p class="resume-side-line"><strong>Soft skills:</strong> {{ softSkills.map(s => s.name).join(', ') }}</p>
+            <p class="resume-side-line"><strong>{{ $t("resume.softSkills") }}:</strong> {{ localizedSoftSkills.map(s => s.name).join(', ') }}</p>
 
-            <h4 class="resume-side-heading">Tools</h4>
+            <h4 class="resume-side-heading">{{ $t("resume.tools") }}</h4>
             <p class="resume-side-line">{{ tools.map(t => t.name).join(', ') }}</p>
 
-            <h4 class="resume-side-heading">Languages</h4>
-            <p v-for="l in languages" :key="l.name" class="resume-side-line">{{ l.name }} — {{ l.level }}</p>
+            <h4 class="resume-side-heading">{{ $t("resume.languages") }}</h4>
+            <p v-for="(l, index) in localizedLanguages" :key="index" class="resume-side-line">{{ l.name }} — {{ l.level }}</p>
           </aside>
 
           <!-- Main -->
           <main class="col-md-8 resume-main">
-            <h4 class="resume-main-heading">About Me</h4>
-            <p>{{ profile.bio }}</p>
+            <h4 class="resume-main-heading">{{ $t("resume.about") }}</h4>
+            <p>{{ localizedProfile.bio }}</p>
 
-            <h4 class="resume-main-heading">Experience</h4>
-            <div v-for="exp in experience" :key="exp.id" class="resume-exp-item">
+            <h4 class="resume-main-heading">{{ $t("resume.experience") }}</h4>
+            <div v-for="exp in localizedExperience" :key="exp.id" class="resume-exp-item">
               <div class="d-flex justify-content-between flex-wrap">
                 <strong>{{ exp.title }}</strong>
                 <span style="color:var(--text-light);font-size:.85rem;">{{ exp.period }}</span>
@@ -71,14 +86,14 @@ function printResume() {
               </ul>
             </div>
 
-            <h4 class="resume-main-heading">Hobbies &amp; Interests</h4>
+            <h4 class="resume-main-heading">{{ $t("resume.hobbies") }}</h4>
             <ul>
-              <li v-for="h in hobbies" :key="h.name">{{ h.description }}</li>
+              <li v-for="(h, index) in localizedHobbies" :key="index">{{ h.description }}</li>
             </ul>
 
-            <h4 class="resume-main-heading">References</h4>
+            <h4 class="resume-main-heading">{{ $t("resume.references") }}</h4>
             <div class="row g-3">
-              <div v-for="r in references" :key="r.id" class="col-sm-6">
+              <div v-for="r in localizedReferences" :key="r.id" class="col-sm-6">
                 <strong>{{ r.name }}</strong><br />
                 <span style="font-size:.85rem;color:var(--text-light);">{{ r.position }}</span><br />
                 <span style="font-size:.85rem;">{{ r.phone }} · {{ r.email }}</span>

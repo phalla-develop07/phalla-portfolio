@@ -3,8 +3,15 @@ import { ref } from "vue";
 import TypingEffect from "./TypingEffect.vue";
 import { profile } from "../../data/profile";
 import { smoothScrollTo } from "../../utils/animations";
+import { useLocalizedRecord } from "../../composables/useLocalizedContent";
 
 const showResumeModal = ref(false);
+const localizedProfile = useLocalizedRecord(profile, "content.profile", [
+  "title",
+  "greeting",
+  "tagline",
+  "typingRoles",
+]);
 </script>
 
 <template>
@@ -21,25 +28,25 @@ const showResumeModal = ref(false);
       <div class="row align-items-center g-5">
         <div class="col-lg-6 order-2 order-lg-1">
           <p class="hero-greeting reveal-left is-visible">
-            <i class="fa-solid fa-hand-sparkles"></i> {{ profile.greeting }}
+            <i class="fa-solid fa-hand-sparkles"></i> {{ localizedProfile.greeting }}
           </p>
           <h1 class="hero-name reveal-left is-visible">
             {{ profile.firstName }} <span class="accent-text">{{ profile.lastName }}</span>
           </h1>
-          <TypingEffect :words="profile.typingRoles" />
+          <TypingEffect :words="localizedProfile.typingRoles" />
           <p class="hero-desc reveal-left is-visible" style="transition-delay:.1s">
-            {{ profile.tagline }}
+            {{ localizedProfile.tagline }}
           </p>
 
           <div class="hero-cta-group reveal-left is-visible" style="transition-delay:.2s">
             <button type="button" class="btn-gradient" @click="showResumeModal = true">
-              <i class="fa-solid fa-file-pdf"></i> View CV
+              <i class="fa-solid fa-file-pdf"></i> {{ $t("hero.viewCv") }}
             </button>
             <a href="#" @click.prevent="smoothScrollTo('contact')" class="btn-outline-glass">
-              <i class="fa-solid fa-paper-plane"></i> Contact Me
+              <i class="fa-solid fa-paper-plane"></i> {{ $t("hero.contactMe") }}
             </a>
             <a href="#" @click.prevent="smoothScrollTo('projects')" class="btn-outline-glass">
-              <i class="fa-solid fa-diagram-project"></i> View Projects
+              <i class="fa-solid fa-diagram-project"></i> {{ $t("hero.viewProjects") }}
             </a>
           </div>
 
@@ -50,7 +57,7 @@ const showResumeModal = ref(false);
             <a :href="profile.linkedin" target="_blank" rel="noopener" class="hero-social-link" aria-label="LinkedIn">
               <i class="fa-brands fa-linkedin-in"></i>
             </a>
-            <a :href="`mailto:${profile.email}`" class="hero-social-link" aria-label="Email">
+            <a :href="`mailto:${profile.email}`" class="hero-social-link" :aria-label="$t('contactInfo.email')">
               <i class="fa-solid fa-envelope"></i>
             </a>
           </div>
@@ -108,7 +115,7 @@ const showResumeModal = ref(false);
       </div>
     </div>
 
-    <a href="#" class="hero-scroll-cue" @click.prevent="smoothScrollTo('about')" aria-label="Scroll to About section">
+    <a href="#" class="hero-scroll-cue" @click.prevent="smoothScrollTo('about')" :aria-label="$t('ui.scrollToAbout')">
       <span class="mouse" aria-hidden="true"></span>
       SCROLL
     </a>
@@ -118,15 +125,15 @@ const showResumeModal = ref(false);
           <div class="resume-modal-header">
             <span>{{ profile.fullName }} — CV</span>
             <div class="resume-modal-actions">
-              <a :href="profile.resumeFile" download class="icon-round-btn" aria-label="Download PDF">
+              <a :href="profile.resumeFile" download class="icon-round-btn" :aria-label="$t('ui.downloadPdf')">
                 <i class="fa-solid fa-download"></i>
               </a>
-              <button type="button" class="icon-round-btn" @click="showResumeModal = false" aria-label="Close">
+              <button type="button" class="icon-round-btn" @click="showResumeModal = false" :aria-label="$t('ui.close')">
                 <i class="fa-solid fa-xmark"></i>
               </button>
             </div>
           </div>
-          <iframe :src="profile.resumeFile" class="resume-modal-frame" title="CV Preview"></iframe>
+          <iframe :src="profile.resumeFile" class="resume-modal-frame" :title="$t('ui.cvPreview')"></iframe>
         </div>
       </div>
     </Teleport>

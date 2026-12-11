@@ -8,10 +8,10 @@ import { tools } from "../../data/tools";
   <section id="tools" class="section">
     <div class="container-xl">
       <SectionTitle
-        eyebrow="Daily toolkit"
-        title="Tools I"
-        accent="Use"
-        subtitle="The apps and platforms that keep my projects organized, tested, and shipped."
+        :eyebrow="$t('sections.tools.eyebrow')"
+        :title="$t('sections.tools.title')"
+        :accent="$t('sections.tools.accent')"
+        :subtitle="$t('sections.tools.subtitle')"
       />
       <div class="row g-3">
         <div v-for="(tool, i) in tools" :key="tool.name" class="col-6 col-md-3 col-lg-2">

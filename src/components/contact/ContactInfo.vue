@@ -1,13 +1,15 @@
 <script setup>
 import { profile } from "../../data/profile";
+import { useI18n } from "vue-i18n";
 
+const { t } = useI18n({ useScope: "global" });
 const items = [
-  { icon: "fa-envelope", label: "Email", value: profile.email, href: `mailto:${profile.email}` },
-  { icon: "fa-phone", label: "Phone", value: profile.phone, href: `tel:${profile.phone.replace(/[^+\d]/g, "")}` },
-  { icon: "fa-location-dot", label: "Location", value: profile.location, href: "" },
-  { icon: "fa-brands fa-linkedin-in", label: "LinkedIn", value: "phalla-suong", href: profile.linkedin },
-  { icon: "fa-brands fa-github", label: "GitHub", value: "phalla-develop07", href: profile.github },
-  { icon: "fa-globe", label: "Portfolio", value: "phallaportfolio.vercel.app", href: profile.portfolio },
+  { icon: "fa-envelope", label: "contactInfo.email", value: profile.email, href: `mailto:${profile.email}` },
+  { icon: "fa-phone", label: "contactInfo.phone", value: profile.phone, href: `tel:${profile.phone.replace(/[^+\d]/g, "")}` },
+  { icon: "fa-location-dot", label: "contactInfo.location", value: profile.location, href: "" },
+  { icon: "fa-brands fa-linkedin-in", label: "contactInfo.LinkedIn", value: "phalla-suong", href: profile.linkedin },
+  { icon: "fa-brands fa-github", label: "contactInfo.GitHub", value: "phalla-develop07", href: profile.github },
+  { icon: "fa-globe", label: "contactInfo.Portfolio", value: "phallaportfolio.vercel.app", href: profile.portfolio },
 ];
 </script>
 
@@ -26,7 +28,7 @@ const items = [
         <i :class="item.icon.includes('fa-brands') ? item.icon : ['fa-solid', item.icon]"></i>
       </div>
       <div>
-        <div style="font-size:.78rem;color:var(--text-light);font-weight:600;">{{ item.label }}</div>
+        <div style="font-size:.78rem;color:var(--text-light);font-weight:600;">{{ t(item.label) }}</div>
         <div style="font-weight:700;">{{ item.value }}</div>
       </div>
     </a>

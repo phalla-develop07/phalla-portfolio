@@ -9,10 +9,10 @@ import ContactForm from "./ContactForm.vue";
     <div class="mesh-bg" aria-hidden="true"></div>
     <div class="container-xl">
       <SectionTitle
-        eyebrow="Let's talk"
-        title="Get In"
-        accent="Touch"
-        subtitle="Have an internship or junior role open? I'd love to hear from you."
+        :eyebrow="$t('sections.contact.eyebrow')"
+        :title="$t('sections.contact.title')"
+        :accent="$t('sections.contact.accent')"
+        :subtitle="$t('sections.contact.subtitle')"
       />
       <div class="row g-4">
         <div class="col-lg-5">

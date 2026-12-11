@@ -14,7 +14,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="loading-screen" :class="{ hidden }" role="status" aria-live="polite">
+  <div class="loading-screen" :class="{ hidden }" role="status" aria-live="polite" :aria-label="$t('ui.loading')">
     <div class="loader-ring" aria-hidden="true"></div>
     <span class="loader-text">Phalla Suong</span>
   </div>

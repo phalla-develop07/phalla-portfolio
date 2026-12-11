@@ -1,4 +1,4 @@
-import { ref, onMounted, onBeforeUnmount } from "vue";
+import { ref, unref, watch, onMounted, onBeforeUnmount } from "vue";
 
 export function useTyping(words = [], options = {}) {
   const {
@@ -12,9 +12,13 @@ export function useTyping(words = [], options = {}) {
   let charIndex = 0;
   let isDeleting = false;
   let timeoutId;
+  let mounted = false;
+
+  const getWords = () => unref(words) || [];
 
   const tick = () => {
-    const currentWord = words[wordIndex] || "";
+    const currentWords = getWords();
+    const currentWord = currentWords[wordIndex] || "";
 
     if (!isDeleting) {
       charIndex++;
@@ -31,7 +35,7 @@ export function useTyping(words = [], options = {}) {
 
       if (charIndex === 0) {
         isDeleting = false;
-        wordIndex = (wordIndex + 1) % words.length;
+        wordIndex = (wordIndex + 1) % currentWords.length;
       }
     }
 
@@ -39,12 +43,23 @@ export function useTyping(words = [], options = {}) {
   };
 
   onMounted(() => {
-    if (words.length) {
+    mounted = true;
+    if (getWords().length) {
       timeoutId = setTimeout(tick, 500);
     }
   });
 
+  watch(getWords, (nextWords) => {
+    clearTimeout(timeoutId);
+    wordIndex = 0;
+    charIndex = 0;
+    isDeleting = false;
+    displayText.value = "";
+    if (mounted && nextWords.length) timeoutId = setTimeout(tick, 500);
+  });
+
   onBeforeUnmount(() => {
+    mounted = false;
     clearTimeout(timeoutId);
   });
 

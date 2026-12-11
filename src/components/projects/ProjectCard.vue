@@ -16,7 +16,7 @@ defineProps({
           target="_blank"
           rel="noopener"
           class="icon-round-btn"
-          :aria-label="`View ${project.title} source on GitHub`"
+          :aria-label="$t('ui.viewSource', { project: project.title })"
         >
           <i class="fa-brands fa-github"></i>
         </a>
@@ -26,7 +26,7 @@ defineProps({
           target="_blank"
           rel="noopener"
           class="icon-round-btn"
-          :aria-label="`View ${project.title} live demo`"
+          :aria-label="$t('ui.viewDemo', { project: project.title })"
         >
           <i class="fa-solid fa-arrow-up-right-from-square"></i>
         </a>

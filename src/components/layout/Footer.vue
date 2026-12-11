@@ -2,6 +2,7 @@
 import { ref, onMounted, onBeforeUnmount } from "vue";
 import { profile } from "../../data/profile";
 import { currentYear } from "../../utils/formatters";
+import { useI18n } from "vue-i18n";
 
 const showTop = ref(false);
 
@@ -15,6 +16,7 @@ function scrollTop() {
 
 onMounted(() => window.addEventListener("scroll", handleScroll, { passive: true }));
 onBeforeUnmount(() => window.removeEventListener("scroll", handleScroll));
+const { t } = useI18n({ useScope: "global" });
 
 const socials = [
   { icon: "fa-brands fa-github", href: profile.github, label: "GitHub" },
@@ -42,7 +44,7 @@ const socials = [
           <i :class="s.icon"></i>
         </a>
       </div>
-      <p class="mb-0">© {{ currentYear() }} {{ profile.fullName }}. Built with Vue 3 &amp; a lot of coffee.</p>
+      <p class="mb-0">© {{ currentYear() }} {{ profile.fullName }}. {{ t("footer.copyright") }}</p>
     </div>
 
     <button
@@ -50,7 +52,7 @@ const socials = [
       :class="{ visible: showTop }"
       type="button"
       @click="scrollTop"
-      aria-label="Back to top"
+      :aria-label="t('ui.backToTop')"
     >
       <i class="fa-solid fa-arrow-up"></i>
     </button>
